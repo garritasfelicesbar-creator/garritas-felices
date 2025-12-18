@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>🐾 Garritas Felices | Cyber Cafe 🐾</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --neon-pink: #ff6ec7;
+      --neon-blue: #70e1ff;
+      --neon-gold: #ffcc70;
+      --glass: rgba(17, 17, 34, 0.8);
+    }
+
+    /* FONDO ANIMADO Y PARTICULAS */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(-45deg, #0b0b0f, #1a1a2e, #2d1b4e, #16213e);
+      background-size: 400% 400%;
+      animation: neonGradient 15s ease infinite;
+      color: #f5f5f5;
+      display: grid;
+      grid-template-columns: 200px 1fr 200px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    @keyframes neonGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* CONTADOR DE VISITAS ESTILO NEÓN */
+    #visit-counter {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--neon-blue);
+      box-shadow: 0 0 10px var(--neon-blue);
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: bold;
+      color: var(--neon-blue);
+      z-index: 3000;
+      pointer-events: none;
+      font-size: 0.9rem;
+    }
+
+    /* CAPA DE ESTRELLAS */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+      background-size: 50px 50px;
+      opacity: 0.1;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @media (max-width: 900px) {
+      body { grid-template-columns: 1fr; }
+      .ads { display: none; }
+      #visit-counter { top: auto; bottom: 15px; right: 15px; }
+    }
+
+    /* CONTENEDORES GLASSMORPHISM */
+    main { padding: 30px; z-index: 1; }
+    
+    .menu, .forum, .modal-content {
+      background: var(--glass);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 30px;
+      margin-bottom: 40px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: clamp(2rem, 5vw, 4rem);
+      color: var(--neon-pink);
+      text-shadow: 0 0 10px var(--neon-pink), 0 0 30px #ff1493;
+      margin-bottom: 20px;
+      letter-spacing: 5px;
+      animation: flicker 3s infinite alternate;
+    }
+
+    @keyframes flicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+      20%, 22%, 24%, 55% { opacity: 0.8; }
+    }
+
+    .ads { padding: 20px; text-align: center; background: rgba(0,0,0,0.3); }
+    .ad {
+      margin: 20px 0;
+      padding: 15px;
+      border: 1px solid var(--neon-gold);
+      border-radius: 15px;
+      background: rgba(0,0,0,0.5);
+      transition: 0.3s;
+    }
+
+    .items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin-top: 25px;
+    }
+
+    .item {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      text-align: center;
+    }
+    .item:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-8px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    }
+    .item span { display: block; margin-top: 8px; font-weight: bold; font-size: 1.1rem; }
+
+    button {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 50px;
+      background: var(--neon-pink);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 15px rgba(255, 110, 199, 0.4);
+    }
+    button:hover { 
+      transform: scale(1.05);
+      box-shadow: 0 0 20px var(--neon-pink);
+    }
+
+    .post {
+      background: rgba(0,0,0,0.4);
+      padding: 15px;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      border-left: 5px solid var(--neon-pink);
+    }
+
+    input, textarea {
+      width: 100%;
+      background: rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 12px;
+      color: white;
+      margin-top: 10px;
+      box-sizing: border-box;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+    .modal-content { max-width: 600px; width: 100%; animation: pop 0.3s ease; }
+    @keyframes pop { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  </style>
+</head>
+<body>
+
+  <div id="visit-counter">VISITAS: <span id="count">0000</span></div>
+
+  <aside class="ads">
+    <h3>☕ Destacados</h3>
+    <div class="ad">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=150" alt="Café" style="width:100%;border-radius:10px" />
+      <p>Café Deluxe</p>
+    </div>
+  </aside>
+
+  <main>
+    <h1>🐾 Garritas Felices 🐾</h1>
+
+    <section class="menu">
+      <h2 style="color: var(--neon-gold); text-align:center">NUESTRA CARTA NEÓN</h2>
+      <div style="display:flex; gap:15px; justify-content:center; flex-wrap:wrap; margin-top:20px">
+        <button onclick="toggleModal('cafeModal', true)">☕ CAFÉS</button>
+        <button onclick="toggleModal('cocktailModal', true)">🍸 CÓCTELES</button>
+        <button onclick="openGame()" style="background: var(--neon-blue); color: #000;">🎮 MINIJUEGO</button>
+      </div>
+    </section>
+
+    <div id="cafeModal" class="modal-overlay">
+      <div class="modal-content" style="border-color: var(--neon-blue); box-shadow: 0 0 30px var(--neon-blue);">
+        <h2 style="color:var(--neon-blue); text-align: center;">☕ CAFETERÍA EXCLUSIVA</h2>
+        <div class="items">
+          <div class="item" style="border-color: var(--neon-blue);" onclick="showIngredients('Café Imperial','Arábica premium con hilos de caramelo.')">
+            Café Imperial <span style="color: var(--neon-blue)">8,50€</span>
+          </div>
+          <div class="item" style="border-color: var(--neon-blue);" onclick="showIngredients('Capuccino Diamante','Espresso fuerte y leche vaporizada.')">
+            Capuccino <span style="color: var(--neon-blue)">9,90€</span>
+          </div>
+        </div>
+        <button onclick="toggleModal('cafeModal', false)" style="margin-top:20px; width: 100%; background: var(--neon-blue); color: #000;">CERRAR</button>
+      </div>
+    </div>
+
+    <div id="cocktailModal" class="modal-overlay">
+      <div class="modal-content" style="border-color: var(--neon-gold); box-shadow: 0 0 30px var(--neon-gold);">
+        <h2 style="color:var(--neon-gold); text-align: center;">🍸 COCTELERÍA PREMIUM</h2>
+        <div class="items">
+          <div class="item" style="border-color: var(--neon-gold);" onclick="showIngredients('Aurora Boreal','Vodka, violetas y cítricos.')">
+            Aurora Boreal <span style="color: var(--neon-gold)">15,50€</span>
+          </div>
+          <div class="item" style="border-color: var(--neon-gold);" onclick="showIngredients('Martini Felino','Ginebra, vermut seco y aceituna.')">
+            Martini Felino <span style="color: var(--neon-gold)">18,00€</span>
+          </div>
+        </div>
+        <button onclick="toggleModal('cocktailModal', false)" style="margin-top:20px; width: 100%; background: var(--neon-gold); color: #000;">CERRAR</button>
+      </div>
+    </div>
+
+    <section class="forum">
+      <h2>💬 COMUNIDAD</h2>
+      <div id="posts" style="max-height: 250px; overflow-y: auto;">
+        <div class="post"><strong>Luna:</strong> ¡El ambiente neón es genial! 😻</div>
+      </div>
+      <input id="username" type="text" placeholder="Tu nombre" />
+      <textarea id="message" placeholder="Escribe un mensaje..."></textarea>
+      <button onclick="addPost()" style="width: 100%; margin-top: 15px;">PUBLICAR</button>
+    </section>
+
+    <div id="gameModal" class="modal-overlay">
+      <div class="modal-content" style="border-color: var(--neon-blue);">
+        <h2 style="color:var(--neon-blue); text-align: center;">🎮 CAZA EL CAFÉ</h2>
+        <div id="gameArea" style="position:relative; height:250px; background:rgba(0,0,0,0.6); border:2px solid var(--neon-blue); margin:15px 0; border-radius:15px; overflow:hidden; display:flex; align-items:center; justify-content:center;"></div>
+        <div style="display:flex; justify-content: space-between; font-weight: bold; padding: 0 10px;">
+          <span>Puntos: <span id="score" style="color:var(--neon-blue)">0</span></span>
+          <span>Récord: <span id="highScore" style="color:var(--neon-gold)">0</span></span>
+        </div>
+        <div id="lives" style="text-align:center; font-size: 1.5rem; margin:10px 0;">❤️❤️❤️</div>
+        <button onclick="closeGame()" style="width:100%; background:#444;">SALIR</button>
+      </div>
+    </div>
+
+    <div id="ingredientsModal" class="modal-overlay" onclick="toggleModal('ingredientsModal', false)">
+      <div class="modal-content" onclick="event.stopPropagation()" style="text-align:center">
+        <h3 id="ingTitle" style="color:var(--neon-gold)"></h3>
+        <p id="ingText"></p>
+        <button onclick="toggleModal('ingredientsModal', false)">ENTENDIDO</button>
+      </div>
+    </div>
+  </main>
+
+  <aside class="ads">
+    <h3>✨ Publicidad</h3>
+    <div class="ad">
+      <p>10% OFF: NEONPAWS</p>
+    </div>
+  </aside>
+
+  <script>
+    // --- LÓGICA DEL CONTADOR DE VISITAS ---
+    window.onload = function() {
+      let visits = localStorage.getItem('visitCounter') || 0;
+      visits = parseInt(visits) + 1;
+      localStorage.setItem('visitCounter', visits);
+      document.getElementById('count').textContent = visits.toString().padStart(4, '0');
+    };
+
+    // --- Utilidades ---
+    function toggleModal(id, show) {
+      document.getElementById(id).style.display = show ? 'flex' : 'none';
+    }
+
+    function showIngredients(title, text) {
+      document.getElementById('ingTitle').textContent = title;
+      document.getElementById('ingText').textContent = text;
+      toggleModal('ingredientsModal', true);
+    }
+
+    // --- Foro ---
+    function addPost() {
+      const user = document.getElementById('username').value || 'Anónimo';
+      const msg = document.getElementById('message').value;
+      if(!msg.trim()) return;
+      const postDiv = document.createElement('div');
+      postDiv.className = 'post';
+      postDiv.innerHTML = `<strong>${user}:</strong> ${msg}`;
+      document.getElementById('posts').prepend(postDiv);
+      document.getElementById('message').value = '';
+    }
+
+    document.getElementById('message').addEventListener('keypress', (e) => {
+      if(e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); addPost(); }
+    });
+
+    // --- Juego ---
+    let score = 0, lives = 3, gameTimer, gameRunning = false;
+    let highScore = localStorage.getItem('garritasHighScore') || 0;
+    document.getElementById('highScore').textContent = highScore;
+
+    function openGame() {
+      score = 0; lives = 3; gameRunning = true;
+      document.getElementById('score').textContent = score;
+      document.getElementById('lives').textContent = '❤️❤️❤️';
+      document.getElementById('gameArea').innerHTML = ''; 
+      toggleModal('gameModal', true);
+      spawnCoffee();
+    }
+
+    function spawnCoffee() {
+      if(!gameRunning) return;
+      const area = document.getElementById('gameArea');
+      area.innerHTML = '';
+      const coffee = document.createElement('div');
+      coffee.textContent = '☕';
+      coffee.style.cssText = `position:absolute; cursor:pointer; font-size:2.5rem; left:${Math.random()*80}%; top:${Math.random()*70}%; user-select:none; filter: drop-shadow(0 0 8px var(--neon-blue));`;
+      
+      let clicked = false;
+      coffee.onclick = () => {
+        clicked = true;
+        score++;
+        document.getElementById('score').textContent = score;
+        spawnCoffee();
+      };
+      area.appendChild(coffee);
+
+      clearTimeout(gameTimer);
+      const speed = Math.max(1000 - (score * 40), 400);
+      gameTimer = setTimeout(() => {
+        if(!clicked && gameRunning) {
+          lives--;
+          document.getElementById('lives').textContent = '❤️'.repeat(lives) + '🖤'.repeat(3-lives);
+          if(lives <= 0) gameOver();
+          else spawnCoffee();
+        }
+      }, speed); 
+    }
+
+    function gameOver() {
+      gameRunning = false;
+      if(score > highScore) {
+        highScore = score;
+        localStorage.setItem('garritasHighScore', highScore);
+        document.getElementById('highScore').textContent = highScore;
+      }
+      document.getElementById('gameArea').innerHTML = `
+        <div style="text-align:center;">
+          <h3 style="color:var(--neon-pink); margin:0;">GAME OVER</h3>
+          <button onclick="openGame()" style="background:var(--neon-blue); color:#000; margin-top:10px;">REINTENTAR</button>
+        </div>
+      `;
+    }
+
+    function closeGame() {
+      gameRunning = false;
+      clearTimeout(gameTimer);
+      toggleModal('gameModal', false);
+    }
+  </script>
+</body>
+</html>
